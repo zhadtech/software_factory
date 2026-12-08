@@ -233,6 +233,20 @@ projects. Each names its source.
 
 161. Know that scheduled tasks and `/loop` now ask before running a skill that declares `allowed-tools` or hooks; for an unattended run, add `Skill(name)` to `permissions.allow` in the project's settings.json. Source: the Claude Code changelog, 2.1.323.
 
+162. A `PreToolUse` guard that errors no longer refuses a Code Mode script's tool call, as it already did not outside Code Mode; give every guard hook `"onFailure": "block"` so a crashing guard still stops the call (see P146). Source: the Claude Code changelog, 2.1.329.
+
+163. In a plugin's `.claude-plugin/plugin.json`, use `optionalDependencies` for a plugin that should install beside this one but can be disabled or uninstalled on its own, such as stack rules beside a role pack. Source: the Claude Code changelog, 2.1.331.
+
+164. A hook can now refuse a skill's or command's inline shell commands as the skill loads: `PreSkillShellCommand` is a new hook event. A settings file that names it makes Claude Code 2.1.331 and older open a dialog at start, so use it only where every machine is on 2.1.332 or newer. Source: the Claude Code changelog, 2.1.332.
+
+165. `claude plugin validate` now prints a `Runs` list of the commands and servers that a plugin's or marketplace's own files name; read it before a release to see what a plugin would start. Source: the Claude Code changelog, 2.1.333.
+
+166. Know that `claude plugin validate` now warns about files in a plugin's `bin/` folder, and `--strict` fails on them. `plugins/sdlc-core/bin/` holds four commands, so run validate without `--strict` or expect the failure, and do not add `--strict` to a release check before the director decides. Source: the Claude Code changelog, 2.1.336.
+
+167. A plugin can hook the new `Interrupt` event, which fires when a turn is interrupted and says who or what stopped it. It could record an interrupted turn in the state card or the compaction snapshot. Needs Claude Code 2.1.335 or later. Source: the Claude Code changelog, 2.1.335.
+
+168. Know that `claude -p` and SDK runs now end with an error when auto mode cannot check an action, and that setting `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out. A scheduled run that fails on this should either be given the permission it needs or opt out on purpose. Source: the Claude Code changelog, 2.1.337.
+
 ## Sources
 
 - [AGENTS.md Spec (2026): Recommended Sections + AGENTS.md vs CLAUDE.md vs .cursorrules](https://www.morphllm.com/agents-md-guide)

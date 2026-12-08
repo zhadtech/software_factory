@@ -3,6 +3,14 @@
 What the weekly scout found, newest week first. Each week links to its inbox file and its pull
 request. The scout keeps the twelve newest weeks. Written by `intel/scout.md`.
 
+## Week of 2026-12-08
+
+Claude Code moved from 2.1.333 to 2.1.339, and the platform notes brought no new model or retirement. The change that touches the factory most directly is in 2.1.336: `claude plugin validate` now warns about files in a plugin's `bin/` folder and `--strict` fails on them, and sdlc-core keeps four commands there. Unattended runs also changed: since 2.1.337 a `claude -p` run ends with an error when auto mode cannot check an action, which could affect scheduled runs such as this one unless the opt-out is set. Version 2.1.339 fixed Stop hooks receiving an earlier turn's reply, so the next audit should check the handoff check and the output trimmer. The monthly docs index was read and shows no removed page, but the hooks reference itself was not opened and the stack-docs source was not read this run.
+
+- Added pool tips P166 (validate warns on `bin/`), P167 (`Interrupt` hook event) and P168 (unattended runs end with an error on unchecked actions).
+- Flagged for the next audit: `plugins/sdlc-core/scripts/check-handoff.sh` and `trim-output.sh` against the 2.1.334 and 2.1.339 hook fixes; every hook event and field sdlc-core uses against the hooks reference page.
+- Inbox: `intel/inbox/2026-12-08.md`.
+
 ## Week of 2026-12-01
 
 Claude Code moved from 2.1.331 to 2.1.333, and on 2026-11-30 the platform retired Claude Sonnet 4.5 and removed fast mode for Claude Opus 4.8. A search found no file in the factory that pins either model, but the next audit should confirm the five lean roles and the template use only aliases. Version 2.1.332 added a `PreSkillShellCommand` hook event that can refuse a skill's inline shell commands, though machines on 2.1.331 or older open a dialog if a settings file names it. Version 2.1.333 added a `Runs` list to `claude plugin validate` and fixed several hook-output freezes that do not affect any factory hook. The engineering blog has one new post, on moving the Messages API to Rust, which no rule cites. The monthly sources are not due until 2026-12-07.

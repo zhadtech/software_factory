@@ -241,6 +241,12 @@ projects. Each names its source.
 
 165. `claude plugin validate` now prints a `Runs` list of the commands and servers that a plugin's or marketplace's own files name; read it before a release to see what a plugin would start. Source: the Claude Code changelog, 2.1.333.
 
+166. Know that `claude plugin validate` now warns about files in a plugin's `bin/` folder, and `--strict` fails on them. `plugins/sdlc-core/bin/` holds four commands, so run validate without `--strict` or expect the failure, and do not add `--strict` to a release check before the director decides. Source: the Claude Code changelog, 2.1.336.
+
+167. A plugin can hook the new `Interrupt` event, which fires when a turn is interrupted and says who or what stopped it. It could record an interrupted turn in the state card or the compaction snapshot. Needs Claude Code 2.1.335 or later. Source: the Claude Code changelog, 2.1.335.
+
+168. Know that `claude -p` and SDK runs now end with an error when auto mode cannot check an action, and that setting `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out. A scheduled run that fails on this should either be given the permission it needs or opt out on purpose. Source: the Claude Code changelog, 2.1.337.
+
 ## Sources
 
 - [AGENTS.md Spec (2026): Recommended Sections + AGENTS.md vs CLAUDE.md vs .cursorrules](https://www.morphllm.com/agents-md-guide)

@@ -247,6 +247,10 @@ projects. Each names its source.
 
 168. Know that `claude -p` and SDK runs now end with an error when auto mode cannot check an action, and that setting `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out. A scheduled run that fails on this should either be given the permission it needs or opt out on purpose. Source: the Claude Code changelog, 2.1.337.
 
+169. Know that Claude Code 2.1.346 reversed the 2.1.336 change in P166: `claude plugin validate` reports files in a plugin's `bin/` folder as a note, so `--strict` no longer fails on `plugins/sdlc-core/bin/`. A release check may use `--strict` on Claude Code 2.1.346 or later; on older versions P166 still applies. Source: the Claude Code changelog, 2.1.346.
+
+170. Tool, permission and Stop hooks now receive `model` and `context_window.context_window_size` in their input. A hook could log which model ran a turn, or warn before the window fills. Needs Claude Code 2.1.345 or later. Source: the Claude Code changelog, 2.1.345.
+
 ## Sources
 
 - [AGENTS.md Spec (2026): Recommended Sections + AGENTS.md vs CLAUDE.md vs .cursorrules](https://www.morphllm.com/agents-md-guide)

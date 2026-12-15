@@ -3,6 +3,14 @@
 What the weekly scout found, newest week first. Each week links to its inbox file and its pull
 request. The scout keeps the twelve newest weeks. Written by `intel/scout.md`.
 
+## Week of 2026-12-15
+
+Claude Code moved from 2.1.339 to 2.1.347, and the platform notes brought no new model or retirement. The change that matters most for the factory is in 2.1.345 and 2.1.346: auto mode now checks Claude's edits to scripts that `PreToolUse` hooks run and ignores approvals from hooks of skills, commands and agents, so the next audit should confirm the main-branch guard script is still protected and that no factory hook relies on such an approval. Version 2.1.346 also reverses last week's warning: `claude plugin validate` reports files in `bin/` as a note again, so `--strict` no longer fails on sdlc-core. Hooks now receive the model name and context window size. The breaking Bash allow-rule changes in 2.1.347 do not touch the template, which allows no `rm` or `sed` rules, and the blog and monthly sources had nothing new.
+
+- Added pool tips P169 (validate treats `bin/` as a note again, reversing P166) and P170 (hooks receive `model` and `context_window_size`).
+- Flagged for the next audit: `.claude/hooks/guard-main.sh` and `plugins/sdlc-core/hooks/hooks.json` against the 2.1.345 and 2.1.346 auto mode changes.
+- Inbox: `intel/inbox/2026-12-15.md`.
+
 ## Week of 2026-12-08
 
 Claude Code moved from 2.1.333 to 2.1.339, and the platform notes brought no new model or retirement. The change that touches the factory most directly is in 2.1.336: `claude plugin validate` now warns about files in a plugin's `bin/` folder and `--strict` fails on them, and sdlc-core keeps four commands there. Unattended runs also changed: since 2.1.337 a `claude -p` run ends with an error when auto mode cannot check an action, which could affect scheduled runs such as this one unless the opt-out is set. Version 2.1.339 fixed Stop hooks receiving an earlier turn's reply, so the next audit should check the handoff check and the output trimmer. The monthly docs index was read and shows no removed page, but the hooks reference itself was not opened and the stack-docs source was not read this run.

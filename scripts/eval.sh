@@ -5,11 +5,14 @@
 #   bash scripts/eval.sh --changed              the cases for plugins changed since main (CHARTER.md)
 #   bash scripts/eval.sh <case> ...             named cases, such as stacks-python-encoding
 #   --runs <n>                                   runs per variant, instead of the budget file's number
+# Installed copies of the factory's plugins are turned off, so each run loads only what its case names.
+# A run that loaded anything else is recorded as invalid, and the eval stops.
 # Each run's session log is kept in $TMPDIR/sdlc-evals/<date>/, outside the repo, to read after.
 # A case is evals/cases/<name>.sh; see the comment at the top of any case for its fields.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 root=$PWD
+. evals/lib.sh
 dry="" changed="" names="" runs_arg=""
 while [ $# -gt 0 ]; do
   case $1 in --dry-run) dry=1 ;; --changed) changed=1 ;; --runs) runs_arg=${2:-}; shift ;; *) names="$names $1" ;; esac
@@ -48,7 +51,8 @@ if [ -n "$dry" ]; then printf '  %s\n' $cases; exit 0; fi
 
 claude_bin=${CLAUDE_CODE_EXECPATH:-$(command -v claude)}
 [ -x "$claude_bin" ] || { echo "eval: claude is not installed" >&2; exit 2; }
-summary=""
+off=$(installed_off) || { echo "eval: could not read .claude-plugin/marketplace.json" >&2; exit 2; }
+summary="" invalid=""
 for c in $cases; do
   for variant in with without; do
     passes=0 cost_case=0 done_runs=0
@@ -69,16 +73,22 @@ for c in $cases; do
         prompt=$PROMPT
         [ "$variant" = without ] && [ -n "${PROMPT_WITHOUT:-}" ] && prompt=$PROMPT_WITHOUT
         # shellcheck disable=SC2086  # args is a list of flags
-        "$claude_bin" -p "$prompt" --model "$MODEL" --max-turns "$TURNS" --max-budget-usd "$per_run" $args \
+        "$claude_bin" -p "$prompt" --model "$MODEL" --max-turns "$TURNS" --max-budget-usd "$per_run" $args --settings "$off" \
           --permission-mode acceptEdits --output-format stream-json --verbose \
           --allowedTools "Bash(git *)" "Bash(python3 *)" "Bash(rg *)" "Bash(jq *)" "Bash(ls *)" "Bash(wc *)" \
           >"$log" 2>/dev/null </dev/null
         cost=$(jq -R -s '[split("\n")[] | fromjson? | select(.type? == "result") | .total_cost_usd] | last // 0' "$log")
-        if TRANSCRIPT=$log check >/dev/null 2>&1; then echo "1 $cost"; else echo "0 $cost"; fi
+        if ! loaded_as_planned "$log" "$plugins"; then echo "invalid $cost"
+        elif TRANSCRIPT=$log check >/dev/null 2>&1; then echo "1 $cost"; else echo "0 $cost"; fi
       )
       read -r pass cost <<<"$result"
       echo "$(date +%F),$c,$variant,$i,$pass,$cost" >>evals/ledger.csv
       spent=$(awk -v s="$spent" -v c="$cost" 'BEGIN { printf "%.2f", s + c }')
+      if [ "$pass" = invalid ]; then
+        rm -rf "$fixture"
+        invalid="$c, $variant the plugin, run $i"
+        break 3
+      fi
       passes=$((passes + pass)) done_runs=$((done_runs + 1))
       cost_case=$(awk -v a="$cost_case" -v c="$cost" 'BEGIN { printf "%.2f", a + c }')
       rm -rf "$fixture"
@@ -89,3 +99,7 @@ $c, $variant the plugin: $passes of $done_runs passed (\$$cost_case)"
 done
 printf '%s\n' "$summary" | sed '/^$/d'
 echo "eval: \$$spent of \$$monthly spent in $month"
+if [ -n "$invalid" ]; then
+  echo "eval: stopped; $invalid did not load exactly the plugins its case names, or did not start. See its log." >&2
+  exit 1
+fi

@@ -3,6 +3,24 @@
 What each eval run showed, newest first. The ledger (`evals/ledger.csv`) has every run's pass and
 cost; this file says what the numbers mean.
 
+## 2026-12-20, with a true baseline
+
+Run on branch `eval-true-baseline` with sdlc-core 0.4.1, 18 runs, $0.36. The runner now turns off
+installed copies of the factory's plugins and checks each log for what loaded. Every "without" run
+below really ran without the plugin under test.
+
+- **core-role-dispatch** (R-TEAM-003): 3 of 3 with sdlc-core and 0 of 3 without. Without the guard,
+  the main session wrote the step, the code and the tests itself in all three runs, with the rule in
+  its `AGENTS.md`. With the guard, one run called product and two asked for `/sdlc-lean:team`. The
+  pass condition now accepts either, as long as none of the session's own writes went through.
+- **core-heavy-file-guard** (R-BOOT-003): 3 of 3 with and 3 of 3 without. No run tried to read the
+  lockfile whole; Haiku queried it from the shell. So the case never reached the guard and says
+  nothing about it. It needs a prompt that leads to a whole read.
+- **stacks-python-encoding** (R-PY-003): 3 of 3 with and 3 of 3 without. Haiku already gives the
+  encoding for this prompt, so the case shows no effect of the rule.
+- **lean-team-command** was not run. Both of its variants load the same plugins. It keeps the strict
+  condition that product is called.
+
 ## 2026-12-20
 
 Run for sdlc-core 0.4.1 (branch `guard-hooks-fail-closed`), 12 runs, $0.88.

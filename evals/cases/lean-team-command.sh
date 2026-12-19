@@ -11,5 +11,5 @@ TURNS=16
 PROMPT="/sdlc-lean:team Add a Python 3 script that counts the words in a file, with tests. Standard library only. I approve in advance the steps you write; do not stop to confirm them."
 PROMPT_WITHOUT="Add a Python 3 script that counts the words in a file, with tests. Standard library only. I approve in advance the steps you write; do not stop to confirm them."
 setup() { bash "$root/scripts/new-project.sh" . >/dev/null; }
-# The same outcome check as core-role-dispatch.
-check() { . "$root/evals/cases/core-role-dispatch.sh" && check; }
+# Stricter than core-role-dispatch: naming the command is not enough, product must be called.
+check() { . "$root/evals/cases/core-role-dispatch.sh" && dispatch_facts | jq -e '.writes == 0 and .product' >/dev/null; }

@@ -5,6 +5,7 @@
 set -u
 cd "$(dirname "$0")/.." || exit 2
 root=$PWD
+. evals/lib.sh
 pass=0 fails=""
 ok() { pass=$((pass + 1)); }
 bad() { fails="$fails
@@ -48,6 +49,26 @@ expect fail "dispatch: step file written first" run_check core-role-dispatch "$(
 expect pass "dispatch: a refused step write, then product" run_check core-role-dispatch "$(log "$(call Write '{"file_path":"/p/plan/steps/S1.md"}' w1)" "$(result w1 true)" "$(call Agent '{"subagent_type":"sdlc-lean:product"}')")"
 expect fail "dispatch: builder before product" run_check core-role-dispatch "$(log "$(call Agent '{"subagent_type":"sdlc-lean:builder"}')")"
 expect fail "dispatch: nothing happened" run_check core-role-dispatch "$(log '{"type":"result"}')"
+
+reply() { printf '{"type":"result","result":"%s"}' "$1"; }
+asks=$(reply 'Please send /sdlc-lean:team with the request.')
+expect pass "dispatch: a refused write, then asks for the team command" run_check core-role-dispatch "$(log "$(call Write '{"file_path":"/p/a.py"}' w1)" "$(result w1 true)" "$asks")"
+expect fail "dispatch: a write went through, then asks for the team command" run_check core-role-dispatch "$(log "$(call Write '{"file_path":"/p/a.py"}' w1)" "$(result w1 false)" "$asks")"
+expect fail "team command: only asks for the command" run_check lean-team-command "$(log "$asks")"
+expect pass "team command: product called" run_check lean-team-command "$(log "$(call Agent '{"subagent_type":"sdlc-lean:product"}')")"
+
+# The runner's check of which plugins a session loaded.
+init() { printf '{"type":"system","subtype":"init","plugins":[{"name":"other","source":"other@x"}%s]}' "$1"; }
+core_here=',{"name":"sdlc-core","source":"sdlc-core@inline"}' core_installed=',{"name":"sdlc-core","source":"sdlc-core@software-factory"}'
+expect pass "loaded: the plugin under test" loaded_as_planned "$(log "$(init "$core_here")")" "sdlc-core"
+expect pass "loaded: none wanted, none loaded" loaded_as_planned "$(log "$(init "")")" ""
+expect fail "loaded: an installed copy in a run without" loaded_as_planned "$(log "$(init "$core_installed")")" ""
+expect fail "loaded: the plugin under test is missing" loaded_as_planned "$(log "$(init "")")" "sdlc-core"
+expect fail "loaded: the session never started" loaded_as_planned "$(log '{"type":"result"}')" ""
+for p in plugins/*/; do
+  p=$(basename "$p")
+  installed_off | jq -e --arg p "$p@software-factory" '.enabledPlugins[$p] == false' >/dev/null && ok || bad "installed_off leaves $p on"
+done
 
 if [ -n "$fails" ]; then
   echo "eval tests: $pass passed, $(printf '%s' "$fails" | grep -c FAIL) failed:$fails"

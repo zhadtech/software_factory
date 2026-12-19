@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # PreToolUse on Read: denies a whole-file read of a heavy file. A read with a line limit passes.
 # Patterns come from heavy_files in .claude/sdlc.json; * matches across folders.
+# If the input or the config cannot be read, it exits 1 and onFailure: "block" stops the read.
 # Start Claude Code with ALLOW_HEAVY_READ=1 to turn the guard off.
 . "$(dirname "$0")/lib.sh"
 [ "${ALLOW_HEAVY_READ:-0}" = 1 ] && exit 0
-file=$(input '.tool_input.file_path // empty')
+file=$(input '.tool_input.file_path // empty') || exit 1
 [ -n "$file" ] && [ -z "$(input '.tool_input.limit // empty')" ] || exit 0
 rel=$(relpath "$file")
+patterns=$(config '(.heavy_files // ["package-lock.json", "*/package-lock.json", "yarn.lock", "pnpm-lock.yaml",
+  "node_modules/*", "*/node_modules/*", "*/Pods/*", "build/*", "dist/*", "docs/archive/*"]) | .[]') || exit 1
 
 while IFS= read -r pattern; do
   [ -n "$pattern" ] || continue
@@ -19,7 +22,6 @@ while IFS= read -r pattern; do
     exit 0
   fi
 done <<EOF
-$(config '(.heavy_files // ["package-lock.json", "*/package-lock.json", "yarn.lock", "pnpm-lock.yaml",
-  "node_modules/*", "*/node_modules/*", "*/Pods/*", "build/*", "dist/*", "docs/archive/*"]) | .[]')
+$patterns
 EOF
 exit 0

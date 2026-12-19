@@ -86,6 +86,22 @@ check "guard allows an ordinary file" empty "$out"
 out=$(printf '%s' '{"tool_input":{"file_path":"'"$P"'/package-lock.json"}}' | ALLOW_HEAVY_READ=1 bash "$S/guard-heavy-files.sh")
 check "ALLOW_HEAVY_READ=1 turns the guard off" empty "$out"
 
+# Guards fail closed: each one exits 1 when it cannot decide, and hooks.json turns that into a block.
+for g in guard-heavy-files.sh guard-role-work.sh; do
+  check "$g has onFailure: block" jq -e --arg g "$g" '[.hooks.PreToolUse[].hooks[] | select(.command | contains($g))]
+    | length == 1 and all(.onFailure == "block")' "$PLUGIN/hooks/hooks.json"
+  hook "$g" 'not json' >/dev/null 2>&1; check "$g exits 1 on input it cannot read" [ $? -eq 1 ]
+  cp .claude/sdlc.json "$P/sdlc.keep" && printf '{ broken' > .claude/sdlc.json
+  hook "$g" '{"tool_name":"Write","tool_input":{"file_path":"'"$P"'/src/app.ts"}}' >/dev/null 2>&1
+  check "$g exits 1 on a config it cannot read" [ $? -eq 1 ]
+  mv "$P/sdlc.keep" .claude/sdlc.json
+  mkdir -p "$P/nojq" "$P/plain" && ln -sf "$(command -v dirname)" "$(command -v cat)" "$P/nojq/"
+  printf '{}' | PATH="$P/nojq" "$BASH" "$S/$g" >/dev/null 2>&1; check "$g exits 1 without jq" [ $? -eq 1 ]
+  printf '{}' | PATH="$P/nojq" CLAUDE_PROJECT_DIR="$P/plain" "$BASH" "$S/$g" >/dev/null 2>&1
+  check "$g without jq leaves other projects alone" [ $? -eq 0 ]
+done
+rm -rf "$P/nojq" "$P/plain"
+
 # output trimmer
 long=$(seq 1 300 | sed 's/^150$/150 Error: boom/' | jq -Rs .)
 out=$(hook trim-output.sh '{"tool_input":{"command":"npm test"},"tool_response":{"stdout":'"$long"',"stderr":"","interrupted":false,"isImage":false}}')

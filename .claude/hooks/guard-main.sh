@@ -3,7 +3,8 @@
 # Pushes to main, force pushes and merges are the director's (CHARTER.md), so they are denied here.
 # GitHub branch protection needs GitHub Pro on a private repo; this hook stands in for it.
 # Covers Claude Code agents only; the director's own terminal is not affected.
-cmd=$(jq -r '.tool_input.command // empty')
+# A guard that cannot read its input exits 1, and onFailure: "block" in .claude/settings.json then stops the call.
+cmd=$(jq -er '.tool_input.command // ""') || { echo "guard-main: could not read the hook input (is jq installed?)" >&2; exit 1; }
 [ -n "$cmd" ] || exit 0
 
 deny() {

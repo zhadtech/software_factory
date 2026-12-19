@@ -77,6 +77,12 @@ guard_main() {
   git -C "$d" checkout -q -b main
   guard "git push" | grep -q '"deny"' || bad="$bad
   not blocked: a bare push while main is checked out"
+  printf 'not json' | CLAUDE_PROJECT_DIR=$d bash .claude/hooks/guard-main.sh >/dev/null 2>&1
+  [ $? -eq 1 ] || bad="$bad
+  input it cannot read does not exit 1"
+  jq -e '[.hooks.PreToolUse[].hooks[] | select(.command | contains("guard-main.sh"))]
+    | length == 1 and all(.onFailure == "block")' .claude/settings.json >/dev/null || bad="$bad
+  .claude/settings.json does not set onFailure: block on the guard"
   rm -rf "$d"
   [ -z "$bad" ] || { printf '%s\n' "$bad"; return 1; }
 }

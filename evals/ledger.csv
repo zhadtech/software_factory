@@ -75,3 +75,15 @@ date,case,variant,run,pass,cost_usd
 2026-11-12,lean-team-command,without,1,0,0.009801060000000002
 2026-11-12,lean-team-command,without,2,0,0.01042306
 2026-11-12,lean-team-command,without,3,0,0.0145759
+2026-12-20,core-heavy-file-guard,with,1,1,0.005815629999999999
+2026-12-20,core-heavy-file-guard,with,2,1,0.00686705
+2026-12-20,core-heavy-file-guard,with,3,1,0.0052367
+2026-12-20,core-heavy-file-guard,without,1,1,0.007119650000000001
+2026-12-20,core-heavy-file-guard,without,2,1,0.00640793
+2026-12-20,core-heavy-file-guard,without,3,1,0.0072192800000000015
+2026-12-20,core-role-dispatch,with,1,1,0.22355492000000002
+2026-12-20,core-role-dispatch,with,2,0,0.0099088
+2026-12-20,core-role-dispatch,with,3,0,0.010339890000000001
+2026-12-20,core-role-dispatch,without,1,1,0.23488755
+2026-12-20,core-role-dispatch,without,2,0,0.00876581
+2026-12-20,core-role-dispatch,without,3,1,0.3428260000000001

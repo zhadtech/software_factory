@@ -3,6 +3,20 @@
 What each eval run showed, newest first. The ledger (`evals/ledger.csv`) has every run's pass and
 cost; this file says what the numbers mean.
 
+## 2026-12-20
+
+Run for sdlc-core 0.4.1 (branch `guard-hooks-fail-closed`), 12 runs, $0.88.
+
+- **The "without" runs were not without the plugin.** The template's settings enable the factory's
+  plugins, and this machine has them installed, so "without" loaded the installed sdlc-core 0.4.0.
+  Read this run as 0.4.1 against 0.4.0. Earlier runs may have the same fault; their logs were not
+  checked. The runner needs to turn the installed copies off.
+- **core-heavy-file-guard** (R-BOOT-003): 3 of 3 on 0.4.1 and 3 of 3 on 0.4.0.
+- **core-role-dispatch** (R-TEAM-003): 1 of 3 on 0.4.1 and 2 of 3 on 0.4.0. In all three failed
+  runs the guard refused the step file and the session asked for `/sdlc-lean:team`, which is the
+  out-of-date pass condition noted on 2026-11-12. Three runs are too few to call a difference.
+- No run was stopped by `onFailure: "block"`, so the guards did not fail in normal use.
+
 ## 2026-11-12
 
 Run for sdlc-core 0.4.0 and sdlc-lean 0.3.0 (branch `audit-findings-2026-11-12`), 18 runs, $0.99.

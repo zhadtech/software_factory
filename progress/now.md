@@ -2,10 +2,13 @@
 
 Updated 2026-12-20. `bash scripts/test.sh` passes.
 
-Branch `guard-hooks-fail-closed` makes the three guard hooks stop the call when they fail (pool tips
-P146 and P162; sdlc-core 0.4.1). Next action on it: the director reviews the draft pull request. Then
-make `scripts/eval.sh` turn off installed copies of the plugins, because its "without" runs loaded
-them (`evals/results.md`, 2026-12-20). The notes below are from 2026-11-12.
+The guard hooks now stop the call when they fail (sdlc-core 0.4.1, pull request #23, merged).
+
+Branch `eval-true-baseline` gives the evals a true "without" run and core-role-dispatch a pass
+condition that fits the template (`evals/results.md`). Next action: the director reviews its draft
+pull request. Then rerun `ruby scripts/audit.rb --links` with network access, and write prompts that
+make core-heavy-file-guard and stacks-python-encoding show a difference.
+The notes below are from 2026-11-12.
 
 All four phases are done, evals included. Team work starts with `/sdlc-lean:team <request>`:
 Claude Code starts sub-agents only when the user asks, and the command is the asking. Evals this

@@ -2,7 +2,10 @@
 # Reads the hook input once, finds the project, and exits quietly (a no-op hook)
 # when the project has no .claude/sdlc.json. Works with the bash 3.2 that macOS ships.
 
-command -v jq >/dev/null 2>&1 || { echo "sdlc-core: jq is not installed; hooks are off" >&2; exit 1; }
+# Checked before jq: the guards run with onFailure: "block", so a failure here would stop calls in
+# projects that do not use the factory.
+[ -z "${CLAUDE_PROJECT_DIR:-}" ] || [ -f "$CLAUDE_PROJECT_DIR/.claude/sdlc.json" ] || exit 0
+command -v jq >/dev/null 2>&1 || { echo "sdlc-core: jq is not installed, and the hooks need it" >&2; exit 1; }
 
 SDLC_INPUT=$(cat)
 SDLC_DIR=${CLAUDE_PROJECT_DIR:-$(printf '%s' "$SDLC_INPUT" | jq -r '.cwd // empty')}

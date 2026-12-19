@@ -4,10 +4,14 @@
 # (default: progress/* and plan/queue.json) and files outside the project, and it may not git commit.
 # In the shell, writes through > , >> and tee count too; heredoc bodies and quoted text are skipped.
 # Role agents are not affected: the hook input names them in agent_type.
+# If the input or the config cannot be read, it exits 1 and onFailure: "block" stops the call.
 # Remove handoff_agents from .claude/sdlc.json to let the main session do the work itself.
 . "$(dirname "$0")/lib.sh"
-[ -z "$(input '.agent_type // empty')" ] || exit 0
-[ -n "$(config '.handoff_agents // [] | .[]')" ] || exit 0
+agent=$(input '.agent_type // empty') || exit 1
+[ -z "$agent" ] || exit 0
+roles=$(config '.handoff_agents // [] | .[]') || exit 1
+[ -n "$roles" ] || exit 0
+writes=$(config '(.main_session_writes // ["progress/*", "plan/queue.json"]) | .[]') || exit 1
 
 deny() {
   next=$(cd "$SDLC_DIR" && "$SDLC_BIN/next-step" 2>/dev/null) || [ -n "$next" ] || next="unknown; the queue could not be read"
@@ -30,7 +34,7 @@ allowed() {
     # shellcheck disable=SC2053  # the pattern is a glob on purpose
     [[ $rel == $pattern ]] && return 0
   done <<EOF
-$(config '(.main_session_writes // ["progress/*", "plan/queue.json"]) | .[]')
+$writes
 EOF
   return 1
 }

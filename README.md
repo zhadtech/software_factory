@@ -24,10 +24,19 @@ bash scripts/new-project.sh ~/my-project
 ```
 
 This copies the template into a new folder, makes it a git repo on `main`, and commits the
-starting files. Open the folder in Claude Code and trust it. Claude Code then fetches the
-factory's marketplace in the background and turns on the three plugins that `.claude/settings.json`
-names. If they are missing in that first session, run `/reload-plugins`. Each person needs read
-access to this repo on GitHub.
+starting files. Open the folder in Claude Code and trust it. Since Claude Code 2.1.349, a plugin
+that only the project's `.claude/settings.json` names is no longer downloaded or loaded, so install
+the three plugins once on each machine, from the new folder:
+
+```bash
+claude plugin marketplace add zhadtech/software_factory
+claude plugin install sdlc-core@software-factory
+claude plugin install sdlc-lean@software-factory
+claude plugin install sdlc-stacks@software-factory
+```
+
+Then start Claude Code, or run `/reload-plugins` in an open session. `new-project.sh` prints these
+commands when it finishes. Each person needs read access to this repo on GitHub.
 
 Start each request for the role agents with `/sdlc-lean:team`, for example
 `/sdlc-lean:team Add a word counter with tests`. Claude Code starts sub-agents only when you ask,

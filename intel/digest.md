@@ -3,6 +3,15 @@
 What the weekly scout found, newest week first. Each week links to its inbox file and its pull
 request. The scout keeps the twelve newest weeks. Written by `intel/scout.md`.
 
+## Week of 2026-12-22
+
+Claude Code moved from 2.1.347 to 2.1.355, and on 2026-12-21 the platform launched Claude Opus 5.6 and Claude Sonnet 5.6, which the `opus` and `sonnet` aliases now follow on most plans, at medium effort to start. The five lean roles use only those aliases, so every project's roles now run on 5.6, and the next audit should check eval results and budget use against the earlier months. The change that matters most for new projects is in 2.1.349: a project that sets `extraKnownMarketplaces` no longer gets plugins fetched from its own `enabledPlugins`, and the template does exactly that, so the director should decide how new projects install the three plugins. Version 2.1.353 lets user settings switch off a project's hooks, and background Bash commands now reach `PostToolUse` hooks with little or no output. The blog and platform notes had nothing else that a factory file names, and the monthly sources are not due until 2027-01-04.
+
+- Added pool tips P171 (install project plugins on purpose), P172 (check user settings for `disableAllHooks`) and P173 (strict rules stay out of auto memory).
+- Flagged for the next audit: `plugins/sdlc-lean/agents/*.md` and the eval ledger against the move of `opus` and `sonnet` to 5.6; `plugins/sdlc-core/scripts/trim-output.sh` against empty output from backgrounded commands.
+- Question for the director: should `templates/project/.claude/settings.json` or `scripts/new-project.sh` run `claude plugin install` for the three plugins, now that 2.1.349 no longer does it from `enabledPlugins`? Recommended: add the install commands to the first-run steps. It blocks nothing today.
+- Inbox: `intel/inbox/2026-12-23.md`.
+
 ## Week of 2026-12-15
 
 Claude Code moved from 2.1.339 to 2.1.347, and the platform notes brought no new model or retirement. The change that matters most for the factory is in 2.1.345 and 2.1.346: auto mode now checks Claude's edits to scripts that `PreToolUse` hooks run and ignores approvals from hooks of skills, commands and agents, so the next audit should confirm the main-branch guard script is still protected and that no factory hook relies on such an approval. Version 2.1.346 also reverses last week's warning: `claude plugin validate` reports files in `bin/` as a note again, so `--strict` no longer fails on sdlc-core. Hooks now receive the model name and context window size. The breaking Bash allow-rule changes in 2.1.347 do not touch the template, which allows no `rm` or `sed` rules, and the blog and monthly sources had nothing new.

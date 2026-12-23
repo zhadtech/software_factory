@@ -251,6 +251,12 @@ projects. Each names its source.
 
 170. Tool, permission and Stop hooks now receive `model` and `context_window.context_window_size` in their input. A hook could log which model ran a turn, or warn before the window fills. Needs Claude Code 2.1.345 or later. Source: the Claude Code changelog, 2.1.345.
 
+171. Install the project's plugins on purpose; do not rely on `enabledPlugins` to fetch them. Since Claude Code 2.1.349, an interactive session no longer loads or downloads a plugin that only the project's settings name when that project also sets `extraKnownMarketplaces`; the person runs `claude plugin install <plugin>@<marketplace>` or `/reload-plugins`. A new project should say so in its first-run steps. Source: the Claude Code changelog, 2.1.349.
+
+172. Check a machine's user settings for `disableAllHooks` before trusting a project's hooks. Since Claude Code 2.1.353, that setting, `disableSkillShellExecution` and `"skipWebFetchPreflight": false` in user settings win over a project's `.claude/settings.json`; only `settings.local.json` still wins over them. A machine that sets it runs the guard and budget hooks as if they were not there. Source: the Claude Code changelog, 2.1.353.
+
+173. Keep strict rules in `CLAUDE.md` or `AGENTS.md`, never in auto memory. Since Claude Code 2.1.348, `MEMORY.md` is no longer presented to Claude as instructions it must follow exactly, and 2.1.354 warns when it is over 200 lines or 25KB. Source: the Claude Code changelog, 2.1.348 and 2.1.354.
+
 ## Sources
 
 - [AGENTS.md Spec (2026): Recommended Sections + AGENTS.md vs CLAUDE.md vs .cursorrules](https://www.morphllm.com/agents-md-guide)

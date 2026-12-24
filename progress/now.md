@@ -4,10 +4,13 @@ Updated 2026-12-20. `bash scripts/test.sh` passes.
 
 The guard hooks now stop the call when they fail (sdlc-core 0.4.1, pull request #23, merged).
 
-Branch `eval-true-baseline` gives the evals a true "without" run and core-role-dispatch a pass
-condition that fits the template (`evals/results.md`). Next action: the director reviews its draft
-pull request. Then rerun `ruby scripts/audit.rb --links` with network access, and write prompts that
-make core-heavy-file-guard and stacks-python-encoding show a difference.
+The evals have a true baseline (pull request #24, merged).
+
+Branch `rules-to-trial` moves all 61 proposed rules to trial, as the director decided on
+2026-12-24 (sdlc-stacks 0.4.1). Next action: the director reviews its draft pull request. Then
+record each trial's evidence in its registry entry as projects report it; a trial becomes active
+only on an eval or an incident that stops (`CHARTER.md`). Rerun `ruby scripts/audit.rb --links`
+with network access.
 The notes below are from 2026-11-12.
 
 All four phases are done, evals included. Team work starts with `/sdlc-lean:team <request>`:

@@ -856,7 +856,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PLAN-004
@@ -878,7 +878,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PLAN-005
@@ -899,7 +899,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PLAN-006
@@ -919,7 +919,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-SESS-007
@@ -939,7 +939,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-SESS-008
@@ -959,7 +959,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-SESS-009
@@ -979,7 +979,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-SESS-010
@@ -999,7 +999,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-CTX-007
@@ -1019,7 +1019,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-CTX-008
@@ -1038,7 +1038,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-VER-006
@@ -1056,7 +1056,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-TEAM-003
@@ -1111,7 +1111,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PY-002
@@ -1129,7 +1129,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PY-003
@@ -1148,7 +1148,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PY-004
@@ -1166,7 +1166,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PY-005
@@ -1184,7 +1184,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PY-006
@@ -1203,7 +1203,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-TS-001
@@ -1221,7 +1221,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-TS-002
@@ -1241,7 +1241,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-TS-003
@@ -1260,7 +1260,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-TS-004
@@ -1279,7 +1279,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-REACT-001
@@ -1298,7 +1298,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-REACT-002
@@ -1316,7 +1316,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-REACT-003
@@ -1335,7 +1335,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-REACT-004
@@ -1353,7 +1353,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-NEXT-001
@@ -1372,7 +1372,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-NEXT-002
@@ -1392,7 +1392,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-NEXT-003
@@ -1412,7 +1412,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-RN-001
@@ -1431,7 +1431,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-RN-002
@@ -1450,7 +1450,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-EXPO-001
@@ -1470,7 +1470,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-EXPO-002
@@ -1491,7 +1491,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-EXPO-003
@@ -1509,7 +1509,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-EXPO-004
@@ -1527,7 +1527,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-SWIFT-001
@@ -1545,7 +1545,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-SWIFT-002
@@ -1565,7 +1565,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-SWIFT-003
@@ -1584,7 +1584,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-ANDROID-001
@@ -1603,7 +1603,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-GRADLE-001
@@ -1621,7 +1621,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-GRADLE-002
@@ -1639,7 +1639,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-ELECTRON-001
@@ -1657,7 +1657,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-ELECTRON-002
@@ -1676,7 +1676,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-ELECTRON-003
@@ -1694,7 +1694,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-RUST-001
@@ -1713,7 +1713,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-RUST-002
@@ -1731,7 +1731,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-TAURI-001
@@ -1750,7 +1750,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-TAURI-002
@@ -1768,7 +1768,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-ARDUINO-001
@@ -1787,7 +1787,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-ARDUINO-002
@@ -1805,7 +1805,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PIO-001
@@ -1824,7 +1824,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-GODOT-001
@@ -1842,7 +1842,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-GODOT-002
@@ -1860,7 +1860,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-GODOT-003
@@ -1878,7 +1878,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-UNITY-001
@@ -1897,7 +1897,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-UNITY-002
@@ -1915,7 +1915,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-UNITY-003
@@ -1933,7 +1933,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-DOTNET-001
@@ -1951,7 +1951,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-DOTNET-002
@@ -1969,7 +1969,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-PLAN-007
@@ -1996,7 +1996,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-TEAM-004
@@ -2022,7 +2022,7 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director
 
 - id: R-VER-007
@@ -2048,5 +2048,5 @@
   checked_on:
   checked_at:
   review_by: 2027-01-31
-  status: proposed
+  status: trial
   owner: director

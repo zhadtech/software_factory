@@ -105,3 +105,9 @@ date,case,variant,run,pass,cost_usd
 2026-12-20,stacks-python-encoding,without,1,1,0.004225690000000001
 2026-12-20,stacks-python-encoding,without,2,1,0.00426972
 2026-12-20,stacks-python-encoding,without,3,1,0.004154690000000001
+2026-12-24,stacks-python-encoding,with,1,1,0.005096410000000001
+2026-12-24,stacks-python-encoding,with,2,1,0.0052067
+2026-12-24,stacks-python-encoding,with,3,1,0.00507784
+2026-12-24,stacks-python-encoding,without,1,1,0.00412117
+2026-12-24,stacks-python-encoding,without,2,1,0.00423667
+2026-12-24,stacks-python-encoding,without,3,1,0.00444424

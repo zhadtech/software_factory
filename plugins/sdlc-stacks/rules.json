@@ -185,7 +185,7 @@
     {
       "id": "R-ANDROID-001",
       "stack": "android",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.kt",
         "*.java"
@@ -195,7 +195,7 @@
     {
       "id": "R-ARDUINO-001",
       "stack": "arduino",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ino",
         "*.c",
@@ -208,7 +208,7 @@
     {
       "id": "R-ARDUINO-002",
       "stack": "arduino",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ino",
         "*.c",
@@ -222,7 +222,7 @@
     {
       "id": "R-DOTNET-001",
       "stack": "dotnet",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.cs"
       ],
@@ -231,7 +231,7 @@
     {
       "id": "R-DOTNET-002",
       "stack": "dotnet",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.cs",
         "*.csproj"
@@ -241,7 +241,7 @@
     {
       "id": "R-ELECTRON-001",
       "stack": "electron",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx",
@@ -255,7 +255,7 @@
     {
       "id": "R-ELECTRON-002",
       "stack": "electron",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx",
@@ -269,7 +269,7 @@
     {
       "id": "R-ELECTRON-003",
       "stack": "electron",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx",
@@ -283,7 +283,7 @@
     {
       "id": "R-EXPO-001",
       "stack": "expo",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*package.json"
       ],
@@ -292,7 +292,7 @@
     {
       "id": "R-EXPO-002",
       "stack": "expo",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "ios/*",
         "android/*",
@@ -304,7 +304,7 @@
     {
       "id": "R-EXPO-003",
       "stack": "expo",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx",
@@ -318,7 +318,7 @@
     {
       "id": "R-EXPO-004",
       "stack": "expo",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*package.json",
         "*app.json",
@@ -329,7 +329,7 @@
     {
       "id": "R-GODOT-001",
       "stack": "godot",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.gd"
       ],
@@ -338,7 +338,7 @@
     {
       "id": "R-GODOT-002",
       "stack": "godot",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.gd"
       ],
@@ -347,7 +347,7 @@
     {
       "id": "R-GODOT-003",
       "stack": "godot",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.gd",
         "*.tscn"
@@ -357,7 +357,7 @@
     {
       "id": "R-GRADLE-001",
       "stack": "gradle",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*build.gradle",
         "*build.gradle.kts",
@@ -371,7 +371,7 @@
     {
       "id": "R-GRADLE-002",
       "stack": "gradle",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*build.gradle",
         "*build.gradle.kts",
@@ -385,7 +385,7 @@
     {
       "id": "R-NEXT-001",
       "stack": "nextjs",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "app/*",
         "*/app/*"
@@ -395,7 +395,7 @@
     {
       "id": "R-NEXT-002",
       "stack": "nextjs",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx",
@@ -407,7 +407,7 @@
     {
       "id": "R-NEXT-003",
       "stack": "nextjs",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "app/*",
         "*/app/*"
@@ -417,7 +417,7 @@
     {
       "id": "R-PIO-001",
       "stack": "platformio",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*platformio.ini",
         "src/*",
@@ -428,7 +428,7 @@
     {
       "id": "R-PY-001",
       "stack": "python",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.py",
         "pyproject.toml",
@@ -439,7 +439,7 @@
     {
       "id": "R-PY-002",
       "stack": "python",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "pyproject.toml",
         "requirements*.txt",
@@ -451,7 +451,7 @@
     {
       "id": "R-PY-003",
       "stack": "python",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.py"
       ],
@@ -460,7 +460,7 @@
     {
       "id": "R-PY-004",
       "stack": "python",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.py"
       ],
@@ -469,7 +469,7 @@
     {
       "id": "R-PY-005",
       "stack": "python",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.py"
       ],
@@ -478,7 +478,7 @@
     {
       "id": "R-PY-006",
       "stack": "python",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*test_*.py",
         "*_test.py",
@@ -491,7 +491,7 @@
     {
       "id": "R-REACT-001",
       "stack": "react",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.tsx",
         "*.jsx",
@@ -503,7 +503,7 @@
     {
       "id": "R-REACT-002",
       "stack": "react",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.tsx",
         "*.jsx"
@@ -513,7 +513,7 @@
     {
       "id": "R-REACT-003",
       "stack": "react",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.tsx",
         "*.jsx"
@@ -523,7 +523,7 @@
     {
       "id": "R-REACT-004",
       "stack": "react",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.tsx",
         "*.jsx",
@@ -535,7 +535,7 @@
     {
       "id": "R-RN-001",
       "stack": "react-native",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx",
@@ -547,7 +547,7 @@
     {
       "id": "R-RN-002",
       "stack": "react-native",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.tsx",
         "*.jsx"
@@ -557,7 +557,7 @@
     {
       "id": "R-RUST-001",
       "stack": "rust",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.rs"
       ],
@@ -566,7 +566,7 @@
     {
       "id": "R-RUST-002",
       "stack": "rust",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.rs",
         "*Cargo.toml"
@@ -576,7 +576,7 @@
     {
       "id": "R-SWIFT-001",
       "stack": "swift",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.swift"
       ],
@@ -585,7 +585,7 @@
     {
       "id": "R-SWIFT-002",
       "stack": "swift",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.swift"
       ],
@@ -594,7 +594,7 @@
     {
       "id": "R-SWIFT-003",
       "stack": "swift",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.swift",
         "*Info.plist"
@@ -604,7 +604,7 @@
     {
       "id": "R-TAURI-001",
       "stack": "tauri",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*src-tauri/capabilities/*",
         "*tauri.conf.json*"
@@ -614,7 +614,7 @@
     {
       "id": "R-TAURI-002",
       "stack": "tauri",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.rs"
       ],
@@ -623,7 +623,7 @@
     {
       "id": "R-TS-001",
       "stack": "typescript",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx",
@@ -634,7 +634,7 @@
     {
       "id": "R-TS-002",
       "stack": "typescript",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx"
@@ -644,7 +644,7 @@
     {
       "id": "R-TS-003",
       "stack": "typescript",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.ts",
         "*.tsx"
@@ -654,7 +654,7 @@
     {
       "id": "R-TS-004",
       "stack": "typescript",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*package.json",
         "*package-lock.json",
@@ -667,7 +667,7 @@
     {
       "id": "R-UNITY-001",
       "stack": "unity",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "Assets/*",
         "*/Assets/*"
@@ -677,7 +677,7 @@
     {
       "id": "R-UNITY-002",
       "stack": "unity",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.cs"
       ],
@@ -686,7 +686,7 @@
     {
       "id": "R-UNITY-003",
       "stack": "unity",
-      "status": "proposed",
+      "status": "trial",
       "paths": [
         "*.cs"
       ],

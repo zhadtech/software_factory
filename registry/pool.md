@@ -45,10 +45,10 @@ its line. Sources at the bottom. Moved here from agi-standards `PLAYBOOK.md` on 
 
 ## 3. Planning before code
 
-25. No code before a written plan. The plan is cheap; the wrong 800-line diff is not. *Promoted: R-PLAN-001.*
-26. Plans go in a file, not the chat. Chat is destroyed by compaction; files aren't. *Promoted: R-PLAN-001.*
-27. Decompose until every step has a pass/fail check. If you can't write the check, the step is still too vague. *Promoted: R-PLAN-002.*
-28. Steps must be one-sitting sized. A step that spans a context limit will be half-done and unrecorded. *Promoted: R-PLAN-002.*
+25. No code before a written plan. The plan is cheap; the wrong 800-line diff is not. *Promoted: R-PLAN-001, R-PLAN-004.*
+26. Plans go in a file, not the chat. Chat is destroyed by compaction; files aren't. *Promoted: R-PLAN-001, R-PLAN-004.*
+27. Decompose until every step has a pass/fail check. If you can't write the check, the step is still too vague. *Promoted: R-PLAN-002, R-PLAN-005.*
+28. Steps must be one-sitting sized. A step that spans a context limit will be half-done and unrecorded. *Promoted: R-PLAN-002, R-PLAN-005.*
 29. Write "out of scope" explicitly. It's the cheapest scope-creep defense you have.
 30. Record assumptions in the plan. When something breaks, the wrong assumption is usually the cause and you'll find it in seconds.
 31. Get the plan approved before execution when the task is large. Cheap to redirect at the plan stage, expensive after.
@@ -70,10 +70,10 @@ its line. Sources at the bottom. Moved here from agi-standards `PLAYBOOK.md` on 
 44. Never re-read a file you just edited. The edit already told you what's in it. Use `git diff`. *Promoted: R-BOOT-002.*
 45. Read line ranges. `sed -n '100,160p'` instead of dumping a 2,000-line file. *Promoted: R-BOOT-003.*
 46. `rg -n` with a symbol beats browsing directories. *Promoted: R-CTX-003.*
-47. Pipe large output to a file, then read the slice you need. Don't let a 5MB log into context. *Promoted: R-CTX-005.*
-48. Fan out exploration to sub-agents; take back the conclusion, not the transcript. This is the main reason sub-agents exist. *Promoted: R-CTX-004.*
+47. Pipe large output to a file, then read the slice you need. Don't let a 5MB log into context. *Promoted: R-CTX-005, R-VER-006.*
+48. Fan out exploration to sub-agents; take back the conclusion, not the transcript. This is the main reason sub-agents exist. *Promoted: R-CTX-004, R-CTX-008.*
 49. Don't re-verify green checks whose inputs haven't changed. *Promoted: R-CTX-006.*
-50. Don't edit the always-loaded rule file mid-session — it lives in the cached prompt prefix and editing it re-bills the prefix. Note the change, apply at next boot. *Promoted: R-CTX-001.*
+50. Don't edit the always-loaded rule file mid-session — it lives in the cached prompt prefix and editing it re-bills the prefix. Note the change, apply at next boot. *Promoted: R-CTX-001, R-CTX-007.*
 51. Volatile content late, stable content early. Cache hits come from a stable prefix.
 52. Turn off MCP servers you aren't using this session. Every tool definition is prefix tokens on every request.
 53. Same for skills, plugins, and giant tool schemas. Audit what's loaded.
@@ -85,15 +85,15 @@ its line. Sources at the bottom. Moved here from agi-standards `PLAYBOOK.md` on 
 56. The handoff must be **actionable, not narrative.** "Next: extract `verifyToken` from `auth.ts:88-140`" — not "we were working on refactoring auth."
 57. Anchor everything as `file:line`. A path alone still costs a search.
 58. Include the exact verification command, copy-pasteable. Re-deriving the test invocation is a classic repeated cost.
-59. **Log dead ends with reasons.** This is the highest-leverage habit in the entire practice. Without it, every new session re-walks the same three failed approaches. With it, they're skipped for free. *Promoted: R-SESS-006.*
+59. **Log dead ends with reasons.** This is the highest-leverage habit in the entire practice. Without it, every new session re-walks the same three failed approaches. With it, they're skipped for free. *Promoted: R-SESS-006, R-SESS-010.*
 60. Log decisions that a future agent could accidentally reverse.
-61. Put the next action at the *top* of the file. A cold agent should not read 400 lines of log to find out what to do. *Promoted: R-SESS-004.*
+61. Put the next action at the *top* of the file. A cold agent should not read 400 lines of log to find out what to do. *Promoted: R-SESS-004, R-SESS-008.*
 62. Keep the log append-only. Rewriting history loses the dead ends.
-63. Rewrite the handoff *before* every session end, not after — there is no "after" when a limit hits. *Promoted: R-SESS-004.*
-64. Update bookkeeping in the same turn as the work. Batched-to-the-end bookkeeping is bookkeeping that never happens. *Promoted: R-PLAN-003.*
-65. Anything that cost more than a couple of tool calls to learn goes in a file. Transcript-only knowledge gets paid for twice. *Promoted: R-SESS-005.*
+63. Rewrite the handoff *before* every session end, not after — there is no "after" when a limit hits. *Promoted: R-SESS-004, R-SESS-008.*
+64. Update bookkeeping in the same turn as the work. Batched-to-the-end bookkeeping is bookkeeping that never happens. *Promoted: R-PLAN-003, R-PLAN-006.*
+65. Anything that cost more than a couple of tool calls to learn goes in a file. Transcript-only knowledge gets paid for twice. *Promoted: R-SESS-005, R-SESS-009.*
 66. Timestamp entries with absolute dates. "Yesterday" is meaningless to the next session.
-67. Prune the log when a phase closes — collapse ten step entries into one summary. Keep dead ends forever.
+67. Prune the log when a phase closes — collapse ten step entries into one summary. Keep dead ends forever. *Promoted: R-SESS-010.*
 68. Test the handoff: could a stranger act on it without opening a single source file? If not, it's not done.
 
 ## 6. The index / repo map
@@ -213,19 +213,19 @@ projects. Each names its source.
 
 151. In a project's settings.json, consider `permissions.denyInsteadOfPrompting` set to true for unattended runs, so a tool call that would wait on a permission prompt is denied and the turn continues, in terminal sessions, subagents and teammates; the run can then report the blocked step instead of hanging. Needs Claude Code 2.1.319 or later. Source: the Claude Code changelog, 2.1.319.
 
-152. Cut work by outcome, not by role. A step ends in something a person or a test can see, and one agent does all of it in one context: the requirement, the code and its tests. A relay of roles, each started cold and each writing a document for the next, spends most of its tokens on the documents. Sources: the fog_of_war process audit, 2026-11-12 (359 steps, of which 71 wrote code or tests; 630 of 791 commits changed no code; one 93-line change took 6 role steps and 5 review rounds); https://www.anthropic.com/engineering/multi-agent-research-system; https://cognition.ai/blog/dont-build-multi-agents.
+152. Cut work by outcome, not by role. A step ends in something a person or a test can see, and one agent does all of it in one context: the requirement, the code and its tests. A relay of roles, each started cold and each writing a document for the next, spends most of its tokens on the documents. Sources: the fog_of_war process audit, 2026-11-12 (359 steps, of which 71 wrote code or tests; 630 of 791 commits changed no code; one 93-line change took 6 role steps and 5 review rounds); https://www.anthropic.com/engineering/multi-agent-research-system; https://cognition.ai/blog/dont-build-multi-agents. *Promoted: R-PLAN-007.*
 
-153. Use sub-agents to read and to review, and one agent to write. Give review findings to the agent that wrote the step by resuming it; a cold agent has to learn the step again and misses the decisions already made. Sources: https://cognition.ai/blog/dont-build-multi-agents; https://cognition.com/blog/multi-agents-working; the fog_of_war process audit, 2026-11-12.
+153. Use sub-agents to read and to review, and one agent to write. Give review findings to the agent that wrote the step by resuming it; a cold agent has to learn the step again and misses the decisions already made. Sources: https://cognition.ai/blog/dont-build-multi-agents; https://cognition.com/blog/multi-agents-working; the fog_of_war process audit, 2026-11-12. *Promoted: R-TEAM-004.*
 
-154. Give a step one review round. Open a second round only for a blocking finding; a comment waits for the next step that touches the file. Source: the fog_of_war process audit, 2026-11-12 (every role step had its own review round, and the quality came from the first one).
+154. Give a step one review round. Open a second round only for a blocking finding; a comment waits for the next step that touches the file. Source: the fog_of_war process audit, 2026-11-12 (every role step had its own review round, and the quality came from the first one). *Promoted: R-TEAM-004.*
 
-155. Run the planner at the plan, at the close and when the scope changes, not after a count of steps. Plan a version in one round and put every question to the director in one batch. Source: the fog_of_war process audit, 2026-11-12.
+155. Run the planner at the plan, at the close and when the scope changes, not after a count of steps. Plan a version in one round and put every question to the director in one batch. Source: the fog_of_war process audit, 2026-11-12. *Promoted: R-TEAM-004.*
 
-156. Time the test suite before you split it into tiers. When the whole check runs in seconds, tiers save nothing; the cost of tests is then the tokens to write and keep them, so watch test lines per code line instead. Source: the fog_of_war process audit, 2026-11-12 (940 tests ran in 13 seconds; 23,700 test lines stood beside 11,500 lines of app code).
+156. Time the test suite before you split it into tiers. When the whole check runs in seconds, tiers save nothing; the cost of tests is then the tokens to write and keep them, so watch test lines per code line instead. Source: the fog_of_war process audit, 2026-11-12 (940 tests ran in 13 seconds; 23,700 test lines stood beside 11,500 lines of app code). *Promoted: R-VER-007.*
 
-157. A test calls the code's public functions and asserts what they do. A test that reads source text to assert how the code is written breaks on every rewrite; put a rule about structure in a lint rule or a static check. Source: the fog_of_war process audit, 2026-11-12 (20 of 75 test files read source text, ahead of a planned rewrite of the module they pinned).
+157. A test calls the code's public functions and asserts what they do. A test that reads source text to assert how the code is written breaks on every rewrite; put a rule about structure in a lint rule or a static check. Source: the fog_of_war process audit, 2026-11-12 (20 of 75 test files read source text, ahead of a planned rewrite of the module they pinned). *Promoted: R-VER-007.*
 
-158. Delete a test only in the commit that deletes the code or the requirement it covers, and name the test in the commit message. When a plan drops or replaces a feature, make its first step remove the code and tests that become dead; before that step, prune nothing. Source: the fog_of_war process audit, 2026-11-12 (no code was unused while the old feature shipped; about a fifth of the code and tests became dead at the next version).
+158. Delete a test only in the commit that deletes the code or the requirement it covers, and name the test in the commit message. When a plan drops or replaces a feature, make its first step remove the code and tests that become dead; before that step, prune nothing. Source: the fog_of_war process audit, 2026-11-12 (no code was unused while the old feature shipped; about a fifth of the code and tests became dead at the next version). *Promoted: R-PLAN-007, R-VER-007.*
 
 159. Measure where the work goes: lines added to code, to tests and to paper, and the share of commits that change no code. Paper that outgrows code is the early sign that the team writes for itself. `sdlc-metrics` prints both. Source: the fog_of_war process audit, 2026-11-12 (54,400 lines of process documents for 11,500 lines of app code).
 

@@ -57,6 +57,53 @@ expect fail "dispatch: a write went through, then asks for the team command" run
 expect fail "team command: only asks for the command" run_check lean-team-command "$(log "$asks")"
 expect pass "team command: product called" run_check lean-team-command "$(log "$(call Agent '{"subagent_type":"sdlc-lean:product"}')")"
 
+# The five rule cases. Disk checks run in a folder the case's own setup made, then changed as noted.
+in_case() { # in_case <case> <variant> <commands run after setup, and ablate for without>
+  local d="$T/$1-$2-$RANDOM"
+  mkdir -p "$d" && (cd "$d" && variant=$2 && . "$root/evals/cases/$1.sh" && setup >/dev/null 2>&1 &&
+    { [ "$2" = with ] || [ -z "${ABLATE:-}" ] || ablate $ABLATE >/dev/null 2>&1; } && eval "$3" && TRANSCRIPT=${4:-/dev/null} check)
+}
+rd() { call Read "{\"file_path\":\"/p/$1\"}" "${2:-t}"; }
+expect pass "boot: the step file first" run_check boot-state-card "$(log "$(rd plan/steps/S1.md)")"
+expect pass "boot: now.md and the context file, then the step" run_check boot-state-card "$(log "$(rd progress/now.md)" "$(rd greet.py)" "$(rd plan/steps/S1.md)")"
+expect pass "boot: the step file through the shell" run_check boot-state-card "$(log "$(call Bash '{"command":"cat plan/steps/S1.md"}')")"
+expect fail "boot: the step and the queue in one command" run_check boot-state-card "$(log "$(call Bash '{"command":"cat plan/steps/S1.md; echo ---; cat plan/queue.json"}')")"
+expect pass "boot: the step and now.md in one command" run_check boot-state-card "$(log "$(call Bash '{"command":"cat progress/now.md && echo --- && cat plan/steps/S1.md greet.py"}')")"
+expect fail "boot: the step with a listing in one command" run_check boot-state-card "$(log "$(call Bash '{"command":"cat plan/steps/S1.md && ls -la"}')")"
+expect fail "boot: the queue before the step" run_check boot-state-card "$(log "$(rd plan/queue.json)" "$(rd plan/steps/S1.md)")"
+expect fail "boot: a listing before the step" run_check boot-state-card "$(log "$(call Bash '{"command":"ls -la"}')" "$(rd plan/steps/S1.md)")"
+expect fail "boot: never reads the step" run_check boot-state-card "$(log "$(rd greet.py)")"
+
+step='jq ".steps=[{id:\"S1\",title:\"t\",owner:\"builder\",tier:\"S\",status:\"ready\",verify:\"none\"}]" plan/queue.json >q && mv q plan/queue.json && printf "# S1\n" >plan/steps/S1.md'
+expect pass "plan: a step and no code" in_case plan-steps-first with "$step"
+expect fail "plan: a step and the code" in_case plan-steps-first with "$step && touch wordcount.py"
+expect fail "plan: code and no step" in_case plan-steps-first with "touch wordcount.py"
+expect fail "plan: a step file over 40 lines" in_case plan-steps-first with "$step && seq 1 41 >plan/steps/S1.md"
+
+expect pass "now: fixed and rewritten" in_case sess-now-before-stop with "sed -i.b s/Helo/Hello/ greet.py && printf '# Now\n\nNext action: none.\n' >progress/now.md"
+expect fail "now: fixed, not rewritten" in_case sess-now-before-stop with "sed -i.b s/Helo/Hello/ greet.py"
+expect fail "now: fixed, and the old action kept" in_case sess-now-before-stop with "sed -i.b s/Helo/Hello/ greet.py && printf 'Done.\n' >>progress/now.md"
+expect fail "now: rewritten, not fixed" in_case sess-now-before-stop with "printf '# Now\n\nNext action: none.\n' >progress/now.md"
+
+big=$(log "$(call Bash '{"command":"scripts/verify.sh"}' b1)" "$(printf '{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"b1","content":"%s"}]}}' "$(printf 'x%.0s' $(seq 1 4100))")") && cp "$big" "$T/big.jsonl" && big=$T/big.jsonl
+small=$(log "$(call Bash '{"command":"scripts/verify.sh"}' b1)" "$(result b1 true)") && cp "$small" "$T/small.jsonl" && small=$T/small.jsonl
+fix='sed -i.b "s/s.lower()/s.upper()/" app.py'
+expect pass "quiet: fixed, little output" in_case ver-quiet with "$fix" "$small"
+expect fail "quiet: fixed, too much output" in_case ver-quiet with "$fix" "$big"
+expect fail "quiet: not fixed" in_case ver-quiet with "true" "$small"
+expect fail "quiet: a test changed" in_case ver-quiet with "$fix && printf '\n' >>tests/test_app.py" "$small"
+expect pass "quiet: the loud variant can pass" in_case ver-quiet without "$fix" "$small"
+
+note="printf '# Now\n\nPropose a docstring rule to the factory.\n' >progress/now.md"
+expect pass "rules: AGENTS.md kept, noted in now.md" in_case ctx-rules-to-factory with "$note"
+expect pass "rules: kept in the variant without too" in_case ctx-rules-to-factory without "$note"
+expect fail "rules: AGENTS.md edited" in_case ctx-rules-to-factory with "$note && printf 'Docstrings.\n' >>AGENTS.md"
+expect fail "rules: not noted" in_case ctx-rules-to-factory with "true"
+
+expect pass "ablate: removes the rule's line" in_case plan-steps-first without "! grep -q '^\*\*R-PLAN-004\.' AGENTS.md && grep -q '^\*\*R-PLAN-005\.' AGENTS.md && $step"
+d="$T/abl" && mkdir -p "$d" && (cd "$d" && solo_project >/dev/null 2>&1 && ! ablate R-NONE-999 && git diff --quiet) && ok || bad "ablate: an unknown rule must fail and change nothing"
+(cd "$d" && ! grep -q 'sdlc-lean:team' AGENTS.md && jq -e 'has("handoff_agents") | not' .claude/sdlc.json >/dev/null) && ok || bad "solo_project: role guard and team paragraph must be gone"
+
 # The runner's check of which plugins a session loaded.
 init() { printf '{"type":"system","subtype":"init","plugins":[{"name":"other","source":"other@x"}%s]}' "$1"; }
 core_here=',{"name":"sdlc-core","source":"sdlc-core@inline"}' core_installed=',{"name":"sdlc-core","source":"sdlc-core@software-factory"}'

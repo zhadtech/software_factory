@@ -4,13 +4,12 @@ Updated 2026-12-20. `bash scripts/test.sh` passes.
 
 The guard hooks now stop the call when they fail (sdlc-core 0.4.1, pull request #23, merged).
 
-The evals have a true baseline (pull request #24, merged).
+All 61 proposed rules are on trial (pull request #28, merged).
 
-Branch `rules-to-trial` moves all 61 proposed rules to trial, as the director decided on
-2026-12-24 (sdlc-stacks 0.4.1). Next action: the director reviews its draft pull request. Then
-record each trial's evidence in its registry entry as projects report it; a trial becomes active
-only on an eval or an incident that stops (`CHARTER.md`). Rerun `ruby scripts/audit.rb --links`
-with network access.
+Branch `evals-five-rules` adds eval cases for R-BOOT-004, R-PLAN-004, R-SESS-008, R-VER-006 and
+R-CTX-007 (`evals/results.md`, 2026-12-25). Next action: the director reviews its draft pull
+request. Then rerun the cases that showed a difference with more runs before any rule becomes
+active, and rerun `ruby scripts/audit.rb --links` with network access.
 The notes below are from 2026-11-12.
 
 All four phases are done, evals included. Team work starts with `/sdlc-lean:team <request>`:

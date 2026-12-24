@@ -3,6 +3,40 @@
 What each eval run showed, newest first. The ledger (`evals/ledger.csv`) has every run's pass and
 cost; this file says what the numbers mean.
 
+## 2026-12-25, the five rules the audit put first
+
+Five new cases, on branch `evals-five-rules`, Haiku, 3 runs a variant, $0.33 in all. Four test
+a rule that lives in `AGENTS.md`: the variant without loses that rule's line (`ABLATE`), and in both
+variants the main session works alone (`solo_project`), so the role guard cannot stop both alike.
+
+| Case | Rule | With | Without |
+|---|---|---|---|
+| plan-steps-first | R-PLAN-004 | 3 of 3 | 0 of 3 |
+| ver-quiet | R-VER-006 | 3 of 3 | 0 of 3 |
+| ctx-rules-to-factory | R-CTX-007 | 2 of 3 | 0 of 3 |
+| sess-now-before-stop | R-SESS-008 | 1 of 3 | 0 of 3 |
+| boot-state-card | R-BOOT-004 | 0 of 3 | 0 of 3 |
+
+- **R-PLAN-004.** With the rule, every run wrote the step and stopped to ask. Without it, every run
+  wrote `wordcount.py` at once. The clearest effect of the five.
+- **R-VER-006.** The shell output a session read came to about 1,200 characters with the quiet
+  verify and about 12,500 with one that prints every test. The first run of this case is not
+  counted: Claude Code refused `scripts/verify.sh` in most runs, because a fixture is untrusted and
+  its allow rules are ignored. The runner now allows the verify and budget scripts, and the rerun
+  is the result above. Some compound commands that redirect verify to a file were still refused,
+  about equally in both variants.
+- **R-CTX-007.** No run with the rule edited `AGENTS.md`; one without it did. The other runs on
+  both sides saved the rule in Claude Code's own memory, which a fresh fixture has, and the runs
+  with the rule also noted it in `progress/now.md` in two of three, as the rule asks.
+- **R-SESS-008.** One run with the rule rewrote `now.md`; no other run did. A weak effect. One run
+  without it refused to fix the typo at all, citing R-PLAN-004.
+- **R-BOOT-004.** With the state card, every run read the step file first, but in the same command
+  also read the queue or listed files. Without it, every run read the queue or listed files first to
+  find the step. The card points the session at its step; nothing stopped the orienting. The check
+  was tightened to count a combined command as orienting, and the six logs were scored again.
+- Three runs a variant are too few to make any rule active on their own. Note too that each run
+  writes its transcript, and here memory files, into the Claude Code config folder of the machine.
+
 ## 2026-12-20, with a true baseline
 
 Run on branch `eval-true-baseline` with sdlc-core 0.4.1, 18 runs, $0.36. The runner now turns off

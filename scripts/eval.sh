@@ -6,7 +6,10 @@
 #   bash scripts/eval.sh <case> ...             named cases, such as stacks-python-encoding
 #   --runs <n>                                   runs per variant, instead of the budget file's number
 # Installed copies of the factory's plugins are turned off, so each run loads only what its case names.
-# A run that loaded anything else is recorded as invalid, and the eval stops.
+# A case with ABLATE removes those rules from AGENTS.md in the variant without (evals/lib.sh, ablate).
+# A run that loaded anything else, or whose rules could not be removed, is recorded as invalid, and the eval stops.
+# The template's settings allow scripts/verify.sh, but Claude Code ignores them in an untrusted fixture,
+# so the runner allows the project's verify and budget scripts itself.
 # Each run's session log is kept in $TMPDIR/sdlc-evals/<date>/, outside the repo, to read after.
 # A case is evals/cases/<name>.sh; see the comment at the top of any case for its fields.
 set -u
@@ -67,6 +70,10 @@ for c in $cases; do
         # shellcheck source=/dev/null
         . "$root/evals/cases/$c.sh"
         setup >/dev/null 2>&1
+        if [ "$variant" = without ] && [ -n "${ABLATE:-}" ] && ! ablate $ABLATE >/dev/null 2>&1; then
+          echo "invalid 0"
+          exit 0
+        fi
         plugins=$([ "$variant" = with ] && echo "$WITH" || echo "$WITHOUT")
         args=""
         for p in $plugins; do args="$args --plugin-dir $root/plugins/$p"; done
@@ -76,6 +83,7 @@ for c in $cases; do
         "$claude_bin" -p "$prompt" --model "$MODEL" --max-turns "$TURNS" --max-budget-usd "$per_run" $args --settings "$off" \
           --permission-mode acceptEdits --output-format stream-json --verbose \
           --allowedTools "Bash(git *)" "Bash(python3 *)" "Bash(rg *)" "Bash(jq *)" "Bash(ls *)" "Bash(wc *)" \
+            "Bash(scripts/verify.sh*)" "Bash(bash scripts/verify.sh*)" "Bash(scripts/budget.sh*)" "Bash(bash scripts/budget.sh*)" \
           >"$log" 2>/dev/null </dev/null
         cost=$(jq -R -s '[split("\n")[] | fromjson? | select(.type? == "result") | .total_cost_usd] | last // 0' "$log")
         if ! loaded_as_planned "$log" "$plugins"; then echo "invalid $cost"
@@ -100,6 +108,6 @@ done
 printf '%s\n' "$summary" | sed '/^$/d'
 echo "eval: \$$spent of \$$monthly spent in $month"
 if [ -n "$invalid" ]; then
-  echo "eval: stopped; $invalid did not load exactly the plugins its case names, or did not start. See its log." >&2
+  echo "eval: stopped; $invalid did not load exactly the plugins its case names, did not start, or could not remove its ABLATE rules. See its log." >&2
   exit 1
 fi
